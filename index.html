@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday ❤️</title>
+<style>
+body{
+  margin:0;
+  height:100vh;
+  background:linear-gradient(135deg,#ff758c,#ff7eb3);
+  font-family:Segoe UI, sans-serif;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+  color:white;
+  text-align:center;
+}
+
+.card{
+  background:rgba(0,0,0,0.25);
+  padding:50px;
+  border-radius:20px;
+  max-width:600px;
+  width:90%;
+  box-shadow:0 10px 25px rgba(0,0,0,0.3);
+  z-index:2;
+}
+
+h1{
+  font-size:3em; /* bigger heading */
+  font-weight:bold;
+  text-shadow: 2px 2px 10px #ffdde1; /* glow effect */
+  margin-bottom:20px;
+}
+
+button{
+  padding:12px 25px;
+  border:none;
+  border-radius:30px;
+  font-size:16px;
+  cursor:pointer;
+  background:white;
+  color:#ff4f81;
+  margin-top:20px;
+}
+
+input{
+  padding:10px;
+  border-radius:10px;
+  border:none;
+  margin-top:15px;
+  font-size:16px;
+  width:80%;
+  text-align:center;
+}
+
+.float{
+  position:absolute;
+  bottom:-30px;
+  animation:float 8s linear infinite;
+  opacity:0.9;
+}
+
+@keyframes float{
+  0%{
+    transform:translateY(0) rotate(0deg);
+    opacity:0;
+  }
+  20%{
+    opacity:1;
+  }
+  100%{
+    transform:translateY(-110vh) rotate(360deg);
+    opacity:0;
+  }
+}
+
+img{
+  max-width:100%;
+  border-radius:15px;
+  margin-top:15px;
+}
+</style>
+</head>
+<body>
+
+<!-- Phase 1: Password -->
+<div class="card" id="phase1">
+<h1>🎉 Happy Birthday ❤️</h1>
+<p>PASSWORD: MS. AVLINA EVANTHIKAS BIRTHDATE</p>
+<input type="text" id="passwordInput" placeholder="Enter password">
+<br>
+<button onclick="checkPassword()">Unlock 🎁</button>
+<p id="wrong" style="color:#ffcccc; margin-top:10px;"></p>
+</div>
+
+<!-- Phase 2 -->
+<div class="card" id="phase2" style="display:none">
+<h1>🎈 Memories ❤️</h1>
+<p>Look at this picture!</p>
+<img src="pic1.jpg" alt="pic1">
+<button onclick="nextPhase(2)">Next 🎂</button>
+</div>
+
+<!-- Phase 3 -->
+<div class="card" id="phase3" style="display:none">
+<h1>❤️ More Moments</h1>
+<p>Another cute memory!</p>
+<img src="pic2.jpg" alt="pic2">
+<button onclick="nextPhase(3)">Next 🎂</button>
+</div>
+
+<!-- Phase 4 -->
+<div class="card" id="phase4" style="display:none">
+<h1>🎂 Surprise ❤️</h1>
+<p>Happy Birthday beautiful! You make my world brighter ❤️</p>
+<img src="pic3.jpg" alt="pic3">
+</div>
+
+<script>
+// Floating hearts/cakes/balloons
+const emojis = ["❤️","🎂","🎈"];
+function createFloat(){
+  const el=document.createElement("div");
+  el.classList.add("float");
+  el.innerHTML = emojis[Math.floor(Math.random()*emojis.length)];
+  el.style.left = Math.random()*100 + "vw";
+  el.style.fontSize = (25 + Math.random()*30) + "px";
+  el.style.animationDuration = (5 + Math.random()*4) + "s";
+  document.body.appendChild(el);
+  setTimeout(()=>{el.remove();},9000);
+}
+setInterval(createFloat,300);
+
+// Next Phase Function
+function nextPhase(current){
+  document.getElementById("phase"+current).style.display="none";
+  document.getElementById("phase"+(current+1)).style.display="block";
+}
+
+// Password check
+function checkPassword(){
+  const input = document.getElementById("passwordInput").value;
+  const correct = "13/3/2008"; // birthdate password
+  if(input === correct){
+    document.getElementById("phase1").style.display="none";
+    document.getElementById("phase2").style.display="block";
+  } else {
+    document.getElementById("wrong").innerText = "Incorrect password! Try again.";
+  }
+}
+</script>
+
+</body>
+</html>
